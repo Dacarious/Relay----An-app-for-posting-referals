@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "ReferralDrop": {
+      "title": "ReferralDrop",
+      "description": "A publicly browsable anonymous referral drop posted by a verified signed-in user after server-side link and company/ATS verification. Contains zero poster PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the poster, used strictly for ownership management and deletion.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "company": {
+          "type": "string",
+          "description": "Hiring company name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dept": {
+          "type": "string",
+          "description": "Department category.",
+          "enum": ["Engineering", "Design", "Product", "Data & AI"]
+        },
+        "role": {
+          "type": "string",
+          "description": "Open job role title.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "note": {
+          "type": "string",
+          "description": "Short team/referral note from the poster.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "insider": {
+          "type": "string",
+          "description": "Pseudonymous handle assigned to protect poster identity.",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^insider#[0-9]{4,6}$"
+        },
+        "location": {
+          "type": "string",
+          "description": "Role location or level summary.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "slug": {
+          "type": "string",
+          "description": "Short relay URL slug.",
+          "minLength": 3,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "atsName": {
+          "type": "string",
+          "description": "Detected ATS provider or Company Portal label.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "atsUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Verified HTTPS referral/job application URL.",
+          "minLength": 12,
+          "maxLength": 600,
+          "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$"
+        },
+        "verifiedHostname": {
+          "type": "string",
+          "description": "Hostname extracted during verification.",
+          "minLength": 4,
+          "maxLength": 200
+        },
+        "verificationStatus": {
+          "type": "string",
+          "description": "Verification tier assigned by the link checker.",
+          "enum": ["verified_ats", "verified_company", "reachable"]
+        },
+        "verificationLabel": {
+          "type": "string",
+          "description": "Human-readable verification badge text.",
+          "minLength": 4,
+          "maxLength": 60
+        },
+        "companyMatched": {
+          "type": "boolean",
+          "description": "Whether the URL hostname or ATS slug matched the company name."
+        },
+        "atsMatched": {
+          "type": "boolean",
+          "description": "Whether the hostname matched a recognized official ATS platform."
+        },
+        "slots": {
+          "type": "integer",
+          "description": "Remaining available referral slots."
+        },
+        "maxSlots": {
+          "type": "integer",
+          "description": "Initial number of referral slots."
+        },
+        "clickCount": {
+          "type": "integer",
+          "description": "Number of times seekers claimed/clicked through."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "company",
+        "dept",
+        "role",
+        "note",
+        "insider",
+        "location",
+        "slug",
+        "atsName",
+        "atsUrl",
+        "verifiedHostname",
+        "verificationStatus",
+        "verificationLabel",
+        "companyMatched",
+        "atsMatched",
+        "slots",
+        "maxSlots",
+        "clickCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceComment": {
+      "title": "WorkspaceComment",
+      "description": "Anonymous comment about a company's workspace, culture, interview process, or team attached to a referral drop. Contains zero commenter PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the commenter, used strictly for delete ownership.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dropId": {
+          "type": "string",
+          "description": "Parent referral drop document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "handle": {
+          "type": "string",
+          "description": "Pseudonymous handle shown publicly instead of name or email.",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^anon#[a-z0-9]{4,8}$"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Category describing what the comment is about.",
+          "enum": ["Culture", "Interview", "Team", "Compensation", "General"]
+        },
+        "body": {
+          "type": "string",
+          "description": "Plain-text comment content.",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "dropId", "handle", "topic", "body", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/drops/{dropId}": {
+      "schema": {
+        "$ref": "#/entities/ReferralDrop"
+      },
+      "description": "Publicly readable anonymous referral drops with server-verified HTTPS company/ATS links. Authenticated verified users can post drops, claim slots atomically, and delete only their own listings."
+    },
+    "/drops/{dropId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/WorkspaceComment"
+      },
+      "description": "Publicly readable anonymous comments about the workspace, team, compensation, or interview process for a referral drop. Authenticated verified users can post and delete only their own comments."
+    }
+  }
+}

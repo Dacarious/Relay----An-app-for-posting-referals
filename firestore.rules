@@ -1,0 +1,175 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidReferralDrop(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'company',
+          'dept',
+          'role',
+          'note',
+          'insider',
+          'location',
+          'slug',
+          'atsName',
+          'atsUrl',
+          'verifiedHostname',
+          'verificationStatus',
+          'verificationLabel',
+          'companyMatched',
+          'atsMatched',
+          'slots',
+          'maxSlots',
+          'clickCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'company',
+          'dept',
+          'role',
+          'note',
+          'insider',
+          'location',
+          'slug',
+          'atsName',
+          'atsUrl',
+          'verifiedHostname',
+          'verificationStatus',
+          'verificationLabel',
+          'companyMatched',
+          'atsMatched',
+          'slots',
+          'maxSlots',
+          'clickCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.company is string && data.company.size() >= 1 && data.company.size() <= 80
+        && data.dept is string && data.dept in ['Engineering', 'Design', 'Product', 'Data & AI']
+        && data.role is string && data.role.size() >= 2 && data.role.size() <= 120
+        && data.note is string && data.note.size() >= 1 && data.note.size() <= 300
+        && data.insider is string && data.insider.size() >= 8 && data.insider.size() <= 24 && data.insider.matches('^insider#[0-9]{4,6}$')
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 80
+        && data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 48 && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.atsName is string && data.atsName.size() >= 2 && data.atsName.size() <= 40
+        && data.atsUrl is string && data.atsUrl.size() >= 12 && data.atsUrl.size() <= 600 && data.atsUrl.matches('^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$')
+        && data.verifiedHostname is string && data.verifiedHostname.size() >= 4 && data.verifiedHostname.size() <= 200
+        && data.verificationStatus is string && data.verificationStatus in ['verified_ats', 'verified_company', 'reachable']
+        && data.verificationLabel is string && data.verificationLabel.size() >= 4 && data.verificationLabel.size() <= 60
+        && data.companyMatched is bool
+        && data.atsMatched is bool
+        && data.maxSlots is int && data.maxSlots >= 1 && data.maxSlots <= 25
+        && data.slots is int && data.slots >= 0 && data.slots <= data.maxSlots
+        && data.clickCount is int && data.clickCount >= 0 && data.clickCount <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceComment(data, dropId) {
+      return data.keys().hasAll(['ownerId', 'dropId', 'handle', 'topic', 'body', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'dropId', 'handle', 'topic', 'body', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.dropId is string && data.dropId == dropId && isValidId(data.dropId)
+        && data.handle is string && data.handle.size() >= 6 && data.handle.size() <= 24 && data.handle.matches('^anon#[a-z0-9]{4,8}$')
+        && data.topic is string && data.topic in ['Culture', 'Interview', 'Team', 'Compensation', 'General']
+        && data.body is string && data.body.size() >= 2 && data.body.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function isClaimAction() {
+      return existing().slots > 0
+        && incoming().slots == existing().slots - 1
+        && incoming().clickCount == existing().clickCount + 1
+        && incoming().updatedAt == request.time
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['slots', 'clickCount', 'updatedAt']);
+    }
+
+    function isOwnerUpdateAction() {
+      return existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['note', 'location', 'slots', 'updatedAt']);
+    }
+
+    match /drops/{dropId} {
+      // Public zero-PII referral listings so seekers can browse and apply immediately
+      allow get: if isValidId(dropId);
+      allow list: if resource.data.verificationStatus in ['verified_ats', 'verified_company', 'reachable'];
+
+      // Creating requires a signed-in email-verified user who owns the listing
+      allow create: if isVerifiedUser()
+        && isValidId(dropId)
+        && isValidReferralDrop(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().clickCount == 0
+        && incoming().slots == incoming().maxSlots
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Updates are partitioned into owner edits vs atomic slot-claim increments
+      allow update: if isVerifiedUser()
+        && isValidId(dropId)
+        && isValidReferralDrop(incoming())
+        && (isOwnerUpdateAction() || isClaimAction());
+
+      // Only the listing owner can delete their referral drop
+      allow delete: if isVerifiedUser()
+        && isValidId(dropId)
+        && existing().ownerId == request.auth.uid;
+
+      match /comments/{commentId} {
+        // Public anonymous workspace comments tied to a specific drop
+        allow get: if isValidId(dropId) && isValidId(commentId);
+        allow list: if isValidId(dropId) && resource.data.dropId == dropId;
+
+        // Creating requires verified sign-in, valid parent drop, and owner match
+        allow create: if isVerifiedUser()
+          && isValidId(dropId)
+          && isValidId(commentId)
+          && isValidWorkspaceComment(incoming(), dropId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/drops/$(dropId));
+
+        // Comments are immutable; authors can delete their own comment
+        allow update: if false;
+        allow delete: if isVerifiedUser()
+          && isValidId(dropId)
+          && isValidId(commentId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

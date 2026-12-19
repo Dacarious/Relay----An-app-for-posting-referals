@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relay — Anonymous Referral Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="90f3e11b6d6c0799===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#96D947',
+        'on-primary': '#1E3700',
+        'primary-container': '#65A30D',
+        'on-primary-container': '#1B3100',
+        'secondary': '#B0D189',
+        'on-secondary': '#1E3700',
+        'secondary-container': '#365017',
+        'on-secondary-container': '#A3C37C',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#CC8200',
+        'on-tertiary-container': '#402600',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#121416',
+        'on-background': '#E2E2E5',
+        'surface': '#121416',
+        'surface-dim': '#121416',
+        'surface-bright': '#38393C',
+        'surface-container-lowest': '#0C0E10',
+        'surface-container-low': '#1A1C1E',
+        'surface-container': '#1E2022',
+        'surface-container-high': '#282A2C',
+        'surface-container-highest': '#333537',
+        'on-surface': '#E2E2E5',
+        'surface-variant': '#424938',
+        'on-surface-variant': '#C2CAB2',
+        'outline': '#8C947E',
+        'outline-variant': '#424938',
+        'inverse-surface': '#E2E2E5',
+        'inverse-on-surface': '#2F3133',
+        'inverse-primary': '#3F6A00',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(12, 14, 16, 0.82); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Relay</span>
+            <span class="hidden sm:inline-flex px-gutter-sm py-gutter-xs rounded-xs bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">
+              ZERO-IDENTITY
+            </span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="#" aria-current="page" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-high text-on-surface font-label text-label-lg" data-design-text-token="label-lg">
+              Browse Drops
+            </a>
+            <button type="button" id="open-how-btn" class="px-gutter-md py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">
+              How Relay Works
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden lg:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+            <span>Session: anon#7c2e</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-post-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Post Referral Link</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header & Privacy Summary -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Anonymous referral drops from verified staff
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Claim a single-use referral link and apply directly through the company ATS. Your name, email, and resume never touch our servers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-md shrink-0">
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-mono text-title-lg text-primary tabular-nums" id="active-drops-count" data-design-text-token="title-lg">48</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Active drops</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-mono text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">0 PII</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Data stored</span>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-sm px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-mono text-title-lg text-secondary tabular-nums" data-design-text-token="title-lg">91%</span>
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Avg response</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Strip -->
+      <section aria-label="Filter referral drops" class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="w-full md:w-80">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search company or role</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-outline text-[18px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" placeholder="Search company, role, or location..." class="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Department filters">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All Drops</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-filter="Engineering" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Engineering</span>
+          </button>
+
+          <button data-filter="Design" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Design</span>
+          </button>
+
+          <button data-filter="Product" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Product</span>
+          </button>
+
+          <button data-filter="Data &amp; AI" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Data &amp; AI</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Referral Drops Grid -->
+      <section aria-label="Available referral drops" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <p class="font-mono text-mono-sm text-outline tabular-nums" id="results-summary" data-design-text-token="mono-sm">
+            Showing 6 verified drops
+          </p>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+            Sorted by newest
+          </span>
+        </div>
+
+        <div id="drops-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Cards rendered dynamically from initial dataset + new posts -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" hidden class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-outline text-[32px]" aria-hidden="true">search_off</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">No matching referral drops</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Try clearing your search or switching department filters.
+            </p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="px-gutter-md py-gutter-sm bg-surface-container-high text-on-surface rounded-sm border border-outline-variant hover:border-outline font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">Reset Filters</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">
+          Relay • Zero-knowledge company domain verification • No cookies or tracking
+        </p>
+        <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-on-surface-variant">
+          <span data-design-text-token="mono-sm">Links expire after slot limit</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick-Claim Anonymous Link Modal -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="claim-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="claim-modal-title" aria-describedby="claim-modal-desc" class="bg-surface-container border border-outline-variant rounded-md text-on-surface w-full max-w-lg p-0 m-auto">
+    <header class="p-gutter-lg border-b border-outline-variant flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-primary" id="claim-modal-company" data-design-text-token="mono-sm">STRIPE • ENGINEERING</span>
+        <h2 id="claim-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Frontend Engineer, Core Payments</h2>
+        <p id="claim-modal-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Single-use relay link generated without exposing your identity.
+        </p>
+      </div>
+      <button id="close-claim-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 bg-surface-container-low text-on-surface-variant rounded-sm border border-outline-variant hover:text-on-surface hover:border-outline cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Zero-Identity Handoff</span>
+        </div>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">check</span>
+            <span data-design-text-token="body-md">Your browser receives a one-time blind relay token.</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">check</span>
+            <span data-design-text-token="body-md">The referring employee (<span id="claim-modal-insider" class="font-mono text-mono-sm text-on-surface">insider#4092</span>) never sees your name.</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">check</span>
+            <span data-design-text-token="body-md">Apply directly on the company&#39;s official Greenhouse / Lever portal.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Your single-use anonymous relay URL</span>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="claim-relay-url" type="text" readonly value="https://relay.link/r/8f9a-stripe-l4" class="flex-1 px-gutter-md py-gutter-sm bg-surface-container-lowest text-primary border border-outline-variant rounded-sm font-mono text-mono-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button id="copy-relay-btn" type="button" class="px-gutter-md py-gutter-sm bg-surface-container-high text-on-surface rounded-sm border border-outline-variant hover:border-outline font-label text-label-lg cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">Copy URL</span>
+          </button>
+        </div>
+        <span id="copy-feedback" hidden class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">
+          Copied to clipboard — 1 slot reserved for 15 minutes.
+        </span>
+      </div>
+    </div>
+
+    <footer class="p-gutter-lg border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+      <button id="cancel-claim-btn" type="button" class="px-gutter-md py-gutter-sm bg-surface-container-high text-on-surface rounded-sm border border-outline-variant hover:border-outline cursor-pointer">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Close</span>
+      </button>
+      <button id="confirm-claim-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-container cursor-pointer">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Open ATS Anonymously</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Post Referral Link Modal (Employee Flow) -->
+  <dialog id="post-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="post-modal-title" aria-describedby="post-modal-desc" class="bg-surface-container border border-outline-variant rounded-md text-on-surface w-full max-w-lg p-0 m-auto">
+    <header class="p-gutter-lg border-b border-outline-variant flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">ANONYMOUS INSIDER DROP</span>
+        <h2 id="post-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Post a Referral Link</h2>
+        <p id="post-modal-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Your employee ID is stripped automatically. Only your verified company domain is shown.
+        </p>
+      </div>
+      <button id="close-post-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 bg-surface-container-low text-on-surface-variant rounded-sm border border-outline-variant hover:text-on-surface hover:border-outline cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="post-drop-form" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Company</span>
+          <input id="post-company" type="text" required placeholder="e.g., Anthropic" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Department</span>
+          <select id="post-dept" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Product">Product</option>
+            <option value="Data &amp; AI">Data &amp; AI</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Role title</span>
+        <input id="post-role" type="text" required placeholder="e.g., Backend Engineer, Inference" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">ATS Referral URL</span>
+        <input id="post-url" type="url" required placeholder="https://boards.greenhouse.io/company/jobs/123?gh_src=..." class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant rounded-sm font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Location / Level</span>
+          <input id="post-location" type="text" placeholder="Remote / L4" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder-outline border border-outline-variant rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Slot limit</span>
+          <select id="post-slots" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface border border-outline-variant rounded-sm font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="2">2 slots</option>
+            <option value="3" selected>3 slots</option>
+            <option value="5">5 slots</option>
+          </select>
+        </label>
+      </div>
+
+      <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-post-btn" type="button" class="px-gutter-md py-gutter-sm bg-surface-container-high text-on-surface rounded-sm border border-outline-variant hover:border-outline cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-container cursor-pointer">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Publish Anonymous Drop</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- How Relay Works Modal -->
+  <dialog id="how-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="how-modal-title" class="bg-surface-container border border-outline-variant rounded-md text-on-surface w-full max-w-lg p-0 m-auto">
+    <header class="p-gutter-lg border-b border-outline-variant flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="how-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">How Relay Keeps Both Sides Anonymous</h2>
+      </div>
+      <button id="close-how-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 bg-surface-container-low text-on-surface-variant rounded-sm border border-outline-variant hover:text-on-surface hover:border-outline cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">1. Employees verify via work domain</h3>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          A one-time cryptographic check confirms company employment, then discards the email address and issues a pseudonymous handle.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">2. Seekers claim a blind relay link</h3>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Clicking Claim generates a single-use URL that forwards you to the official ATS referral form without creating a Relay profile.
+        </p>
+      </div>
+    </div>
+    <footer class="p-gutter-lg border-t border-outline-variant flex justify-end">
+      <button id="done-how-btn" type="button" class="px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-container cursor-pointer">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Got It</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const drops = [
+        {
+          id: "drop-1",
+          company: "Stripe",
+          dept: "Engineering",
+          role: "Frontend Engineer, Core Payments",
+          note: "Direct Greenhouse referral link for US/Remote L3–L4 roles. Insider reviews portfolio links within 48h.",
+          insider: "insider#4092",
+          response: "94% response",
+          slots: 3,
+          location: "Remote / SF",
+          slug: "8f9a-stripe-l4"
+        },
+        {
+          id: "drop-2",
+          company: "Linear",
+          dept: "Design",
+          role: "Product Designer, Design Systems",
+          note: "Posted by verified staff. Looking for strong craft in interaction polish and keyboard-first workflows.",
+          insider: "insider#8814",
+          response: "96% response",
+          slots: 2,
+          location: "Remote (US/EU)",
+          slug: "3c1d-linear-ds"
+        },
+        {
+          id: "drop-3",
+          company: "Anthropic",
+          dept: "Data & AI",
+          role: "Research Engineer, Alignment",
+          note: "Ashby referral relay for Safety & Evaluations team. No cover letter required—strong systems background preferred.",
+          insider: "insider#1107",
+          response: "89% response",
+          slots: 1,
+          location: "San Francisco",
+          slug: "7e4b-anth-eval"
+        },
+        {
+          id: "drop-4",
+          company: "Vercel",
+          dept: "Engineering",
+          role: "Solutions Architect, Enterprise",
+          note: "Customer-facing Next.js & edge infrastructure role. Referral bypasses initial recruiter queue.",
+          insider: "insider#5529",
+          response: "92% response",
+          slots: 4,
+          location: "Remote",
+          slug: "2a8f-vercel-sa"
+        },
+        {
+          id: "drop-5",
+          company: "Figma",
+          dept: "Product",
+          role: "Product Manager, Developer Platform",
+          note: "Open to early-career PMs with API or plugin ecosystem experience. Slots auto-expire Friday.",
+          insider: "insider#3041",
+          response: "88% response",
+          slots: 2,
+          location: "SF / NYC",
+          slug: "9d2c-figma-pm"
+        },
+        {
+          id: "drop-6",
+          company: "Datadog",
+          dept: "Data & AI",
+          role: "Distributed Systems Engineer, Logs",
+          note: "Go / Rust telemetry pipeline team. Verified staff insider will attach internal referral tag automatically.",
+          insider: "insider#6718",
+          response: "90% response",
+          slots: 3,
+          location: "New York / Remote",
+          slug: "5b7e-ddog-sys"
+        }
+      ];
+
+      let activeDept = "all";
+      let searchQuery = "";
+      let activeClaimId = null;
+
+      const grid = document.getElementById("drops-grid");
+      const emptyState = document.getElementById("empty-state");
+      const summaryEl = document.getElementById("results-summary");
+      const activeCountEl = document.getElementById("active-drops-count");
+      const searchInput = document.getElementById("search-input");
+      const filterChips = document.querySelectorAll(".filter-chip");
+
+      const claimModal = document.getElementById("claim-modal");
+      const postModal = document.getElementById("post-modal");
+      const howModal = document.getElementById("how-modal");
+
+      function renderDrops() {
+        const filtered = drops.filter((d) => {
+          const matchesDept = activeDept === "all" || d.dept === activeDept;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesQuery =
+            !q ||
+            d.company.toLowerCase().includes(q) ||
+            d.role.toLowerCase().includes(q) ||
+            d.location.toLowerCase().includes(q) ||
+            d.dept.toLowerCase().includes(q);
+          return matchesDept && matchesQuery;
+        });
+
+        grid.innerHTML = "";
+        summaryEl.textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? "drop" : "drops"}`;
+        activeCountEl.textContent = String(42 + drops.length);
+
+        if (filtered.length === 0) {
+          emptyState.hidden = false;
+          return;
+        }
+        emptyState.hidden = true;
+
+        filtered.forEach((drop) => {
+          const card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-action");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "action");
+          card.className =
+            "bg-surface-container-low border border-outline-variant hover:border-outline rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change h-full";
+
+          const slotText = drop.slots === 1 ? "1 slot left" : `${drop.slots} slots left`;
+          const isExhausted = drop.slots <= 0;
+
+          card.innerHTML = `
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">${drop.company} • ${drop.dept}</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+                    Verified Staff
+                  </span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">${drop.role}</h2>
+              </div>
+              <span class="font-mono text-mono-sm ${isExhausted ? "text-outline" : "text-tertiary"} tabular-nums shrink-0" data-design-text-token="mono-sm">
+                ${isExhausted ? "0 slots left" : slotText}
+              </span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">${drop.note}</p>
+              <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-outline tabular-nums">
+                <span data-design-text-token="mono-sm">${drop.insider}</span>
+                <span aria-hidden="true">•</span>
+                <span data-design-text-token="mono-sm">${drop.response}</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">${drop.location}</span>
+              <button
+                type="button"
+                data-claim-id="${drop.id}"
+                ${isExhausted ? "disabled" : ""}
+                class="claim-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">${isExhausted ? "Slots Claimed" : "Claim Anonymous Link"}</span>
+              </button>
+            </footer>
+          `;
+          grid.appendChild(card);
+        });
+
+        document.querySelectorAll(".claim-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-claim-id");
+            const drop = drops.find((item) => item.id === id);
+            if (!drop) return;
+            activeClaimId = id;
+            document.getElementById("claim-modal-company").textContent = `${drop.company.toUpperCase()} • ${drop.dept.toUpperCase()}`;
+            document.getElementById("claim-modal-title").textContent = drop.role;
+            document.getElementById("claim-modal-insider").textContent = drop.insider;
+            document.getElementById("claim-relay-url").value = `https://relay.link/r/${drop.slug}`;
+            document.getElementById("copy-feedback").hidden = true;
+            claimModal.showModal();
+          });
+        });
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeDept = chip.getAttribute("data-filter");
+          filterChips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute("aria-pressed", isSelected ? "true" : "false");
+            if (isSelected) {
+              c.className =
+                "filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary border border-primary transition-colors duration-state-change ease-state-change cursor-pointer";
+            } else {
+              c.className =
+                "filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-outline hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer";
+            }
+          });
+          renderDrops();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderDrops();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        activeDept = "all";
+        searchQuery = "";
+        searchInput.value = "";
+        filterChips[0].click();
+      });
+
+      document.getElementById("close-claim-modal").addEventListener("click", () => claimModal.close());
+      document.getElementById("cancel-claim-btn").addEventListener("click", () => claimModal.close());
+
+      document.getElementById("copy-relay-btn").addEventListener("click", () => {
+        const input = document.getElementById("claim-relay-url");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(input.value).catch(() => {});
+        }
+        document.getElementById("copy-feedback").hidden = false;
+      });
+
+      document.getElementById("confirm-claim-btn").addEventListener("click", () => {
+        const drop = drops.find((item) => item.id === activeClaimId);
+        if (drop && drop.slots > 0) {
+          drop.slots -= 1;
+          renderDrops();
+        }
+        claimModal.close();
+      });
+
+      document.getElementById("open-post-modal-btn").addEventListener("click", () => postModal.showModal());
+      document.getElementById("close-post-modal").addEventListener("click", () => postModal.close());
+      document.getElementById("cancel-post-btn").addEventListener("click", () => postModal.close());
+
+      document.getElementById("post-drop-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const company = document.getElementById("post-company").value.trim() || "Stealth Co";
+        const dept = document.getElementById("post-dept").value;
+        const role = document.getElementById("post-role").value.trim() || "Software Engineer";
+        const location = document.getElementById("post-location").value.trim() || "Remote";
+        const slots = parseInt(document.getElementById("post-slots").value, 10) || 3;
+        const randNum = Math.floor(1000 + Math.random() * 9000);
+
+        drops.unshift({
+          id: `drop-${Date.now()}`,
+          company,
+          dept,
+          role,
+          note: "Freshly posted anonymous referral link. Employee ID stripped at submission.",
+          insider: `insider#${randNum}`,
+          response: "New drop",
+          slots,
+          location,
+          slug: `${randNum}-${company.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6)}`
+        });
+
+        e.target.reset();
+        postModal.close();
+        renderDrops();
+      });
+
+      document.getElementById("open-how-btn").addEventListener("click", () => howModal.showModal());
+      document.getElementById("close-how-modal").addEventListener("click", () => howModal.close());
+      document.getElementById("done-how-btn").addEventListener("click", () => howModal.close());
+
+      renderDrops();
+    })();
+  </script>
+
+
+</body></html>
